@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Global Corporate OS — Foundation | نسخة عامة للعرض</title>
+    <meta name="description" content="نسخة عامة للعرض من نظام Global Corporate OS — Foundation: شركة محايدة كاملة في وضع استعداد — 15 قسمًا، 18 منصبًا شاغرًا، وحالة ميزات موثقة من 62 صفًا." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef1f5;
+        --surface: #ffffff;
+        --surface-2: #f4f6f9;
+        --ink: #131a24;
+        --ink-2: #47536a;
+        --ink-3: #7c879c;
+        --line: #d9dfe8;
+        --navy: #0d1522;
+        --navy-2: #16233a;
+        --accent: #0e7a6d;
+        --accent-soft: #e0f2ef;
+        --green: #177245;
+        --green-soft: #e2f3e8;
+        --amber: #9a6a00;
+        --amber-soft: #fdf0d3;
+        --blue: #1d5fb8;
+        --blue-soft: #e2ecfa;
+        --gray: #5d6879;
+        --gray-soft: #e8ecf1;
+        --red: #b3372f;
+        --red-soft: #fae6e4;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(13,21,34,.06), 0 8px 24px -12px rgba(13,21,34,.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0f18;
+          --surface: #121a29;
+          --surface-2: #182233;
+          --ink: #e8edf5;
+          --ink-2: #a9b4c6;
+          --ink-3: #71809a;
+          --line: #263349;
+          --navy: #0d1522;
+          --navy-2: #16233a;
+          --accent: #35bda6;
+          --accent-soft: #123730;
+          --green: #4cc983;
+          --green-soft: #123626;
+          --amber: #e3b341;
+          --amber-soft: #3a2f10;
+          --blue: #6ea8ec;
+          --blue-soft: #16283f;
+          --gray: #9aa7ba;
+          --gray-soft: #1d2839;
+          --red: #e07a72;
+          --red-soft: #3a1d1a;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .mono { font-family: "IBM Plex Mono", monospace; font-size: .82em; letter-spacing: 0; }
+      a { color: var(--accent); }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+      aside {
+        background: var(--navy);
+        color: #dbe4f0;
+        position: sticky; top: 0; height: 100vh;
+        display: flex; flex-direction: column;
+        padding: 22px 18px;
+        overflow-y: auto;
+      }
+      .brand { padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .brand .mark {
+        width: 44px; height: 44px; border-radius: 11px;
+        background: linear-gradient(135deg, #0e7a6d, #155e8a);
+        display: grid; place-items: center; margin-bottom: 12px;
+      }
+      .brand h1 { font-size: 1.02rem; margin: 0; line-height: 1.45; color: #fff; font-weight: 700; }
+      .brand p { margin: 4px 0 0; font-size: .8rem; color: #93a5bf; }
+      .pub-badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        margin-top: 12px; padding: 4px 10px; border-radius: 999px;
+        background: rgba(53,189,166,.16); color: #5fd8c3;
+        font-size: .75rem; font-weight: 600;
+      }
+      .pub-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #35bda6; }
+      nav { margin-top: 18px; display: flex; flex-direction: column; gap: 2px; }
+      nav a {
+        color: #b9c6da; text-decoration: none; font-size: .92rem;
+        padding: 9px 12px; border-radius: 9px; min-height: 2.5rem;
+        display: flex; align-items: center; gap: 9px;
+      }
+      nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
+      nav a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+      nav a .n { font-family: "IBM Plex Mono", monospace; font-size: .68rem; color: #6f829e; width: 18px; }
+      nav a.active .n { color: #5fd8c3; }
+      .side-foot { margin-top: auto; padding-top: 18px; font-size: .75rem; color: #7186a3; line-height: 1.7; }
+
+      main { padding: 30px 34px 60px; max-width: 1180px; width: 100%; margin: 0 auto; }
+      section { margin-bottom: 46px; scroll-margin-top: 18px; }
+      .sec-head { margin-bottom: 18px; }
+      .sec-head h2 { font-size: 1.45rem; margin: 0 0 4px; font-weight: 700; }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: .95rem; max-width: 70ch; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--navy); color: #e8eef7; border-radius: 20px;
+        padding: 30px 32px; margin-bottom: 34px; position: relative; overflow: hidden;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset-inline-end: -70px; top: -70px;
+        width: 260px; height: 260px; border-radius: 50%;
+        border: 46px solid rgba(53,189,166,.14);
+      }
+      .hero h2 { font-size: 1.7rem; margin: 0 0 8px; color: #fff; line-height: 1.4; max-width: 22ch; }
+      .hero p { margin: 0; color: #aebdd2; max-width: 62ch; font-size: .98rem; }
+      .hero .verdict {
+        margin-top: 18px; display: inline-block;
+        background: rgba(227,179,65,.14); color: #eec95f;
+        border: 1px solid rgba(227,179,65,.35);
+        padding: 8px 14px; border-radius: 10px; font-size: .88rem; font-weight: 600;
+      }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; position: relative; z-index: 1; }
+      .stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px 16px; }
+      .stat b { display: block; font-size: 1.65rem; color: #fff; line-height: 1.2; font-weight: 700; }
+      .stat span { font-size: .8rem; color: #93a5bf; }
+
+      /* ---------- Cards & grids ---------- */
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .draft-tag { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+      .deferred-tag { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--gray-soft); color: var(--gray); }
+      blockquote { margin: 10px 0 0; font-size: 1.02rem; line-height: 1.8; color: var(--ink); border-inline-start: 3px solid var(--accent); padding-inline-start: 14px; }
+      .card h3 { margin: 0; font-size: 1.02rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .card .sub { color: var(--ink-3); font-size: .8rem; margin-top: 2px; }
+
+      /* ---------- HQ map ---------- */
+      .hq-wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: start; }
+      .hq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .hq-tile {
+        appearance: none; text-align: start; cursor: pointer;
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 13px 14px; min-height: 5.2rem;
+        font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 3px;
+        transition: border-color .15s, background .15s;
+      }
+      .hq-tile:hover { border-color: var(--accent); }
+      .hq-tile.sel { border-color: var(--accent); background: var(--accent-soft); }
+      .hq-tile .t { font-weight: 600; font-size: .9rem; line-height: 1.45; }
+      .hq-tile .e { font-size: .72rem; color: var(--ink-3); direction: ltr; text-align: end; font-family: "IBM Plex Mono", monospace; }
+      .hq-tile .c { font-size: .74rem; color: var(--ink-2); margin-top: auto; }
+      .hq-detail { position: sticky; top: 18px; }
+      .hq-detail h3 { font-size: 1.08rem; }
+      .pos { border-top: 1px solid var(--line); padding: 13px 0 4px; margin-top: 13px; }
+      .pos:first-of-type { border-top: 0; margin-top: 6px; }
+      .pos .pt { font-weight: 700; font-size: .95rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .vacant { font-size: .7rem; font-weight: 700; background: var(--amber-soft); color: var(--amber); padding: 2px 8px; border-radius: 999px; }
+      .owner-tag { font-size: .7rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; }
+      .pos p { margin: 5px 0 3px; font-size: .88rem; color: var(--ink-2); }
+      .pos .sk { font-size: .8rem; color: var(--ink-3); }
+
+      /* ---------- Feature status ---------- */
+      .fs-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+      .fs-sum { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); }
+      .fs-sum b { font-size: 1.5rem; display: block; line-height: 1.2; }
+      .fs-sum span { font-size: .82rem; color: var(--ink-2); }
+      .bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; margin-bottom: 18px; border: 1px solid var(--line); }
+      .bar i { display: block; height: 100%; }
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+      .chip {
+        appearance: none; cursor: pointer; font: inherit; font-size: .86rem; font-weight: 600;
+        padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-2); min-height: 2.4rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .search { flex: 1; min-width: 200px; }
+      .search input {
+        width: 100%; font: inherit; font-size: .92rem; padding: 9px 14px;
+        border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink); min-height: 2.6rem;
+      }
+      .fs-list { display: flex; flex-direction: column; gap: 8px; }
+      .fs-row {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+        padding: 12px 16px; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center;
+      }
+      .fs-row .num { font-family: "IBM Plex Mono", monospace; color: var(--ink-3); font-size: .82rem; }
+      .fs-row .lbl { font-size: .93rem; font-weight: 500; }
+      .st { font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+      .st-working { background: var(--green-soft); color: var(--green); }
+      .st-simulated { background: var(--amber-soft); color: var(--amber); }
+      .st-needsInfra { background: var(--blue-soft); color: var(--blue); }
+      .st-deferred { background: var(--gray-soft); color: var(--gray); }
+      .fs-count { font-size: .85rem; color: var(--ink-3); margin: 4px 0 12px; }
+      .empty-note { padding: 22px; text-align: center; color: var(--ink-3); background: var(--surface); border: 1px dashed var(--line); border-radius: 11px; }
+
+      /* ---------- Phases & gates ---------- */
+      .phase { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+      .phase:first-of-type { border-top: 0; }
+      .phase .ph { font-weight: 700; font-size: .92rem; }
+      .phase .ph small { display: block; color: var(--ink-3); font-weight: 500; font-size: .76rem; margin-top: 2px; }
+      .phase p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+      .gate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .gate { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+      .gate .g { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: .85rem; color: var(--ink-3); }
+      .gate h4 { margin: 5px 0 6px; font-size: .98rem; }
+      .gate p { margin: 0; font-size: .85rem; color: var(--ink-2); }
+      .gate.partial { border-color: var(--amber); background: var(--amber-soft); }
+      .gate.untested { opacity: .85; }
+
+      /* ---------- Agents ---------- */
+      .agent { display: flex; flex-direction: column; gap: 6px; }
+      .agent .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .agent h3 { font-size: .97rem; }
+      .agent p { margin: 0; font-size: .87rem; color: var(--ink-2); }
+      .inactive { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--gray-soft); color: var(--gray); white-space: nowrap; }
+      .risk { font-size: .76rem; color: var(--ink-3); }
+      .risk b { color: var(--ink-2); }
+
+      /* ---------- Lists ---------- */
+      .check-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+      .check-list li { display: flex; gap: 10px; font-size: .9rem; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+      .check-list .ic { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; margin-top: 2px; }
+      .ic.done { background: var(--green-soft); color: var(--green); }
+      .ic.open { background: var(--amber-soft); color: var(--amber); }
+      .check-list small { display: block; color: var(--ink-3); font-size: .78rem; margin-top: 2px; }
+      .blocker { border-inline-start: 3px solid var(--red); }
+      .blocker h3 { font-size: .95rem; }
+      .blocker p { margin: 5px 0 0; font-size: .86rem; color: var(--ink-2); }
+      .cat { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--red-soft); color: var(--red); }
+
+      footer { color: var(--ink-3); font-size: .83rem; border-top: 1px solid var(--line); padding-top: 18px; line-height: 1.8; }
+
+      .mobile-nav { display: none; }
+
+      @media (max-width: 1020px) {
+        .layout { grid-template-columns: 1fr; }
+        aside { display: none; }
+        .mobile-nav {
+          display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px;
+          background: var(--navy); position: sticky; top: 0; z-index: 20;
+          scrollbar-width: none;
+        }
+        .mobile-nav::-webkit-scrollbar { display: none; }
+        .mobile-nav a {
+          color: #c6d2e4; text-decoration: none; font-size: .86rem; white-space: nowrap;
+          padding: 8px 13px; border-radius: 999px; background: rgba(255,255,255,.08);
+          min-height: 2.4rem; display: inline-flex; align-items: center;
+        }
+        .mobile-nav a.active { background: #0e7a6d; color: #fff; }
+        main { padding: 20px 16px 50px; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .fs-summary { grid-template-columns: repeat(2, 1fr); }
+        .grid-2, .grid-3, .gate-grid, .check-list { grid-template-columns: 1fr; }
+        .hq-wrap { grid-template-columns: 1fr; }
+        .hq-grid { grid-template-columns: repeat(2, 1fr); }
+        .hq-detail { position: static; }
+        .phase { grid-template-columns: 1fr; gap: 4px; }
+        .fs-row { grid-template-columns: 26px 1fr; }
+        .fs-row .st { grid-column: 2; justify-self: start; }
+        .hero { padding: 24px 20px; }
+        .hero h2 { font-size: 1.4rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-nav" id="mobileNav"></div>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          <div class="mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01"/></svg>
+          </div>
+          <h1>Global Corporate OS<br />Foundation</h1>
+          <p>نظام تشغيل مؤسسي — الأساس المحايد</p>
+          <span class="pub-badge">نسخة عامة للعرض فقط</span>
+        </div>
+        <nav id="sideNav" aria-label="أقسام الصفحة"></nav>
+        <div class="side-foot">
+          الحالة المرجعية: تقرير الإغلاق النهائي وتقرير حالة الميزات v6 — 10 ديسمبر 2026.<br />
+          هذه النسخة لا تحفظ أي بيانات ولا تستقبل أي إدخال.
+        </div>
+      </aside>
+
+      <main>
+        <!-- ============ HERO ============ -->
+        <div class="hero">
+          <h2>شركة محايدة كاملة، مبنية ومختبَرة، في وضع استعداد</h2>
+          <p>
+            هذه نسخة عرض عامة من تطبيق <span class="mono">Global Corporate OS — Foundation</span> (الإصدار v7):
+            الهيكل التنظيمي والأنظمة والعمليات والحوكمة كما بُنيت واختُبرت في النموذج الأولي،
+            دون أي نشاط تجاري — فاختيار التخصص مؤجل بقرار المالك ولم يصدر أمره بعد.
+          </p>
+          <span class="verdict">حكم الإغلاق: Gate 5 جزئي بتصميمه — المشروع ليس «ناجحًا بالكامل»، وبوابات الإنتاج RG-1 إلى RG-5 غير مختبَرة.</span>
+          <div class="stats">
+            <div class="stat"><b>15</b><span>قسمًا في الهيكل المحايد</span></div>
+            <div class="stat"><b>18</b><span>منصبًا في وضع استعداد / شاغر</span></div>
+            <div class="stat"><b>0</b><span>موظف — لا أشخاص مخترعون</span></div>
+            <div class="stat"><b>0</b><span>سجل تشغيلي عند التسليم</span></div>
+            <div class="stat"><b>62</b><span>صفًا في تقرير حالة الميزات</span></div>
+            <div class="stat"><b>6</b><span>وثائق حاكمة: ERD + ADR-001..005</span></div>
+            <div class="stat"><b>9</b><span>وكلاء AI — كلهم غير نشطين</span></div>
+            <div class="stat"><b>48</b><span>جدول بيانات في النموذج الأولي</span></div>
+          </div>
+        </div>
+
+        <!-- ============ COMPANY PROFILE ============ -->
+        <section id="profile">
+          <div class="sec-head">
+            <h2>ملف الشركة</h2>
+            <p>الاسم يُضبط من الإعدادات ولا يُكتب في الكود. الرؤية والرسالة فارغتان في التطبيق كما اعتمد المالك Gate 0 — لا رؤية ولا رسالة معتمدة. لا نصّ معتمد لهما في أي مكان في النظام.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>الرؤية <span class="draft-tag">فارغة في التطبيق — باعتماد المالك</span></h3>
+              <p style="margin:10px 0 0;font-size:1.05rem;font-weight:600">فارغة — بانتظار صياغة المالك واعتماده وحده.</p>
+            </div>
+            <div class="card">
+              <h3>الرسالة <span class="draft-tag">فارغة في التطبيق — باعتماد المالك</span></h3>
+              <p style="margin:10px 0 0;font-size:1.05rem;font-weight:600">فارغة — بانتظار صياغة المالك واعتماده وحده.</p>
+            </div>
+            <div class="card">
+              <h3>التخصص / النشاط التجاري <span class="deferred-tag">مؤجل بقرار المالك</span></h3>
+              <p style="margin:8px 0 0;color:var(--ink-2);font-size:.93rem">
+                القيمة المسجلة في النظام: «مؤجل بانتظار أمر التخصص». لا نموذج عمل معتمد، ولا مؤشر North Star،
+                ولا أي وحدة تجارية متخصصة قبل أن يصدر المالك أمر التخصص وحده.
+              </p>
+            </div>
+            <div class="card">
+              <h3>اللغات والعملات والوقت</h3>
+              <p style="margin:8px 0 0;color:var(--ink-2);font-size:.93rem">
+                العربية (RTL) لغة أساسية والإنجليزية (LTR) لغة ثانية بمفتاح تبديل. عملات ومناطق زمنية متعددة،
+                والتخزين الداخلي بتوقيت UTC والعرض بالتوقيت المحلي. العتبات المالية وعملة التقارير الافتراضية
+                مؤجلة لما بعد دراسة نموذج العمل.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ HQ / STRUCTURE ============ -->
+        <section id="hq">
+          <div class="sec-head">
+            <h2>المقر الافتراضي والهيكل التنظيمي</h2>
+            <p>
+              خريطة المقر ثنائية الأبعاد في التطبيق تُبنى فوق سجلات الأقسام الحقيقية — الضغط على أي قسم يفتح سجلاته.
+              هنا تُعرض الأقسام الخمسة عشر نفسها بمناصبها في وضع الاستعداد: كل منصب له مسؤوليات ومهارات مطلوبة وحالة شاغر، ولا يُعرض أي منصب كموظف.
+              اختر قسمًا لعرض تفاصيله.
+            </p>
+          </div>
+          <div class="hq-wrap">
+            <div class="hq-grid" id="hqGrid" role="group" aria-label="أقسام الشركة"></div>
+            <div class="card hq-detail" id="hqDetail" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- ============ PHASES ============ -->
+        <section id="phases">
+          <div class="sec-head">
+            <h2>المراحل وبوابات القبول</h2>
+            <p>نُفذت المواصفة المعدّلة مرحلة بمرحلة بأمر مالك دائم، والبوابات تقارير موثقة لا طلبات إذن. بوابات النموذج الأولي PG هي وحدها في النطاق؛ بوابات الإنتاج RG منفصلة ولم تُختبر.</p>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="phase">
+              <div class="ph">Phase 0/1<small>الأساس المحايد</small></div>
+              <p>ملف الشركة والهيكل والأقسام والوظائف والجاهزية، ونواة الأقسام والموظفين والمشروعات والمهام والوثائق والقرارات، مع اختبار الحفظ الفعلي PG-1 ببيانات اختبار موسومة (إضافة، إغلاق/إعادة فتح، تصدير JSON/CSV، حذف، إعادة استيراد بنفس المعرفات، ثم حذف نهائي).</p>
+            </div>
+            <div class="phase">
+              <div class="ph">Phase 2<small>المقر والعمليات</small></div>
+              <p>لوحات تشغيل Kanban/Gantt/Calendar واعتماديات وحدود WIP وتنبيهات، تسليمات موثقة، طلبات موافقة مستقلة، اجتماعات تُوسم «غير مكتمل» عند غياب التوثيق، سجل مخاطر بدرجة محسوبة فقط، خط زمني موحد، ومركز قيادة تنفيذي بموجز CEO عند الطلب من سجلات حقيقية فقط.</p>
+            </div>
+            <div class="phase">
+              <div class="ph">Phase 3<small>ذكاء الأعمال</small></div>
+              <p>لوحات BI ومالية (P&amp;L وتدفق نقدي) محسوبة من القيود الحقيقية فقط، OKRs وبطاقات أداء، أطر استراتيجية، قاعدة فرص ترفض أي تقدير حجم سوق بلا مصدر وتاريخ، وتنبؤات خلف بوابة كفاية (3 فترات حقيقية على الأقل وإلا «بيانات غير كافية»). عُثر أثناء الاختبار على عيب حقيقي في حارس الاستيراد وأُصلح وأُعيد اختباره.</p>
+            </div>
+            <div class="phase">
+              <div class="ph">Phase 4<small>ذكاء AI المؤسسي</small></div>
+              <p>تسع بطاقات وكلاء AI كإعدادات — لا موظفون — كلها غير نشطة بلا نموذج مرتبط، بمحرك حتمي داخلي. مصفوفة صلاحيات لكل أداة، سجل Prompts، مجموعات تقييم (10/10 لكل وكيل مقابل عتبة افتراضية 80%)، مفتاح إيقاف فوري مجرَّب فعليًا، وعند أي تعارض بين مخرَج وسجلّ فالسجل هو الذي يفوز دائمًا.</p>
+            </div>
+            <div class="phase">
+              <div class="ph">Phase 5<small>القابضة والتوسع</small></div>
+              <p>بنية Holding هيكلية فقط (شركات تابعة ومعاملات بينية كسجلات، بلا كيانات قانونية حقيقية)، توحيد مالي محسوب من القيود الحقيقية فقط وبعملة كل قيد ويُرفض بلا بيانات، تتبع منافسين يبدأ من صفر بمصدر وتاريخ، حلقة تعلم (§33) وتحسين موارد (§34) بقواعد إلزامية على الخادم، ورادار فرص (§35) متوقف بقرار المالك — خيوط فقط بلا أي إجراء ترقية.</p>
+            </div>
+          </div>
+          <div class="gate-grid" id="gateGrid"></div>
+        </section>
+
+        <!-- ============ FEATURE STATUS ============ -->
+        <section id="features">
+          <div class="sec-head">
+            <h2>حالة الميزات — 62 صفًا</h2>
+            <p>الجدول الكامل كما يظهر داخل التطبيق، بلا تجميل: لا محاكاة تُعرض كوظيفة حقيقية، ولا وظيفة تُدّعى عاملة إلا إذا نُفذت واختُبرت ووُثقت. صفّح بالتصنيف أو ابحث بالاسم.</p>
+          </div>
+          <div class="fs-summary">
+            <div class="fs-sum"><b style="color:var(--green)">39</b><span>عاملة ومختبَرة</span></div>
+            <div class="fs-sum"><b style="color:var(--amber)">2</b><span>محاكاة / للعرض</span></div>
+            <div class="fs-sum"><b style="color:var(--blue)">8</b><span>تحتاج بنية خارجية</span></div>
+            <div class="fs-sum"><b style="color:var(--gray)">13</b><span>مؤجلة للإنتاج</span></div>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <i style="width:62.9%;background:var(--green)"></i>
+            <i style="width:3.2%;background:var(--amber)"></i>
+            <i style="width:12.9%;background:var(--blue)"></i>
+            <i style="width:21%;background:var(--gray)"></i>
+          </div>
+          <div class="filters" role="group" aria-label="تصفية حسب التصنيف">
+            <button class="chip" data-f="all" aria-pressed="true">الكل (62)</button>
+            <button class="chip" data-f="working" aria-pressed="false">عاملة (39)</button>
+            <button class="chip" data-f="simulated" aria-pressed="false">محاكاة (2)</button>
+            <button class="chip" data-f="needsInfra" aria-pressed="false">تحتاج بنية خارجية (8)</button>
+            <button class="chip" data-f="deferred" aria-pressed="false">مؤجلة (13)</button>
+            <div class="search"><input type="search" id="fsSearch" placeholder="ابحث في الميزات… مثال: مخاطر، توحيد، RAG" aria-label="بحث في الميزات" /></div>
+          </div>
+          <p class="fs-count" id="fsCount"></p>
+          <div class="fs-list" id="fsList"></div>
+        </section>
+
+        <!-- ============ AI AGENTS ============ -->
+        <section id="agents">
+          <div class="sec-head">
+            <h2>وكلاء AI التسعة — إعدادات، لا موظفون</h2>
+            <p>
+              كل بطاقة تحمل دورها ومهمتها ومستوى مخاطرتها ومصفوفة صلاحيات أدواتها (90 خلية)، وكلها غير نشطة:
+              لا مزود AI خارجي مرتبط ولا نموذج فعلي. التفعيل يُرفض على الخادم ما لم يُربط نموذج، وربط نموذج يحتاج
+              مزودًا يعتمده المالك وحسابًا ينشئه بنفسه وميزانية — قرارات محجوزة للمالك. مخرجات المحرك الحتمي الداخلي
+              مصنفة دائمًا (مسترجَع / استنتاج / توصية) بمصدرها وتاريخها.
+            </p>
+          </div>
+          <div class="grid-3" id="agentGrid"></div>
+        </section>
+
+        <!-- ============ READINESS ============ -->
+        <section id="readiness">
+          <div class="sec-head">
+            <h2>قائمة جاهزية Gate 0 — 12 من 14</h2>
+            <p>Gate 0 اعتمدها المالك كما هي في 10 ديسمبر 2026. «جاهز» يعني مبنيًا ومختبَرًا في النموذج الأولي بأدلة؛ البندان المفتوحان موثقان كما هما.</p>
+          </div>
+          <ul class="check-list" id="readinessList"></ul>
+        </section>
+
+        <!-- ============ BLOCKERS ============ -->
+        <section id="blockers">
+          <div class="sec-head">
+            <h2>عوائق الإغلاق المفتوحة — 11 عائقًا موثقًا</h2>
+            <p>قائمة إتمام الإغلاق داخل التطبيق محسوبة من الحالة الحية، وهذه العوائق الأحد عشر مزروعة وموثقة كعوائق مفتوحة — لا يُدّعى أيٌّ منها كمنجَز.</p>
+          </div>
+          <div class="grid-2" id="blockerGrid"></div>
+        </section>
+
+        <footer>
+          <p style="margin:0">
+            المصدر: تطبيق Global Corporate OS — Foundation (v7)، تقرير حالة الميزات النهائي v6 وتقرير الإغلاق — 10 ديسمبر 2026.
+            حقائق ثابتة عن البيئة الأصلية: لا Backend إنتاجي ولا PostgreSQL في بيئة Muse، لا مصادقة حقيقية متعددة المستخدمين،
+            النسخ الاحتياطي والاستعادة غير مختبَرين على بيئة منفصلة، لا تكاملات خارجية متصلة، والمقر ثلاثي الأبعاد غير مفعّل —
+            المقر ثنائي الأبعاد كامل الوظائف هو مسار القبول. بيانات الاختبار (TEST DATA) حُذفت بالكامل بعد كل تشغيل اختبار.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= Navigation ================= */
+      var NAV = [
+        ["profile", "ملف الشركة"],
+        ["hq", "المقر والهيكل"],
+        ["phases", "المراحل والبوابات"],
+        ["features", "حالة الميزات"],
+        ["agents", "وكلاء AI"],
+        ["readiness", "جاهزية Gate 0"],
+        ["blockers", "عوائق الإغلاق"]
+      ];
+      var sideNav = document.getElementById("sideNav");
+      var mobileNav = document.getElementById("mobileNav");
+      NAV.forEach(function (item, i) {
+        var a = document.createElement("a");
+        a.href = "#" + item[0];
+        a.innerHTML = '<span class="n">0' + (i + 1) + "</span>" + item[1];
+        a.dataset.target = item[0];
+        sideNav.appendChild(a);
+        var m = document.createElement("a");
+        m.href = "#" + item[0];
+        m.textContent = item[1];
+        m.dataset.target = item[0];
+        mobileNav.appendChild(m);
+      });
+      var navLinks = document.querySelectorAll("nav a, .mobile-nav a");
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              navLinks.forEach(function (l) {
+                l.classList.toggle("active", l.dataset.target === e.target.id);
+              });
+            }
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        NAV.forEach(function (item) {
+          var el = document.getElementById(item[0]);
+          if (el) obs.observe(el);
+        });
+      }
+
+      /* ================= Departments & positions (seeded neutral structure, verbatim) ================= */
+      var DEPTS = [
+        { ar: "الاستقبال الرئيسي", en: "Main Reception", desc: "الواجهة الأولى للشركة (§7): استقبال الزوار والعملاء، توجيه الطلبات، إدارة المراسلات العامة.", positions: [
+          { t: "منسق الاستقبال والعلاقات", r: "استقبال وتوجيه الزوار والطلبات، تسجيل المراسلات، متابعة الردود.", s: "تواصل، تنظيم، إدارة وقت، سرية." } ] },
+        { ar: "مكتب المالك / الرئيس التنفيذي", en: "CEO Office", desc: "دعم المالك في القرارات المحجوزة (§1.1)، متابعة الاستراتيجية، تنسيق القيادة.", positions: [
+          { t: "مالك الشركة / الرئيس التنفيذي — Owner / CEO", r: "القرار النهائي في الفئات المحجوزة (§1.1)، اعتماد الرؤية والبوابات، إصدار أمر التخصص وحده.", s: "قيادة، حوكمة، اتخاذ قرار موثق.", owner: true },
+          { t: "مدير مكتب المالك", r: "تنسيق جدول القيادة، متابعة القرارات والمخرجات، إعداد موجز القيادة من بيانات حقيقية فقط.", s: "تنسيق تنفيذي، سرية، متابعة دقيقة." } ] },
+        { ar: "مركز العمليات", en: "Operations Center", desc: "التشغيل اليومي وتدفقات التسليم بين الأقسام ومتابعة المشروعات والمهام (§10).", positions: [
+          { t: "مدير العمليات", r: "إدارة التدفقات اليومية، تسليمات موثقة بين الأقسام (من سلّم، ماذا، متى، من استلم)، إزالة العوائق والتنبيه للمهام المتأخرة وبلا مسؤول.", s: "إدارة عمليات، إدارة مشروعات، حل مشكلات." } ] },
+        { ar: "الاستراتيجية والبحث", en: "Strategy & Research", desc: "التخطيط الاستراتيجي والبحث المؤسسي الداخلي. لا اكتشاف نشاط ولا أبحاث سوق كشرط قبل أمر التخصص.", positions: [
+          { t: "محلل استراتيجية وبحث", r: "إعداد دراسات داخلية موثقة بالمصادر والتاريخ، متابعة الأهداف، دعم قرارات الاستراتيجية.", s: "تحليل، بحث موثق، كتابة تقارير." } ] },
+        { ar: "الأعمال والمالية", en: "Business & Finance", desc: "إدارة مالية محايدة أساسية (§16): ميزانيات ومصروفات وتقارير قابلة للتتبع لمصدر وتاريخ. لا وحدة تجارية متخصصة قبل أمر التخصص.", positions: [
+          { t: "مدير مالي", r: "ميزانيات، تدفق نقدي، تقارير مالية كل رقم فيها قابل للتتبع لقيد/مستند مصدر، تعدد عملات مع مصدر سعر الصرف وتاريخه.", s: "محاسبة، تحليل مالي، تعدد عملات." },
+          { t: "محاسب", r: "قيود يومية، مطابقة، أرشفة مستندات مالية.", s: "دقة، أنظمة محاسبية، أرشفة." } ] },
+        { ar: "النمو والتسويق", en: "Growth & Marketing", desc: "جاهزية النمو والتسويق العامة والهوية. لا حملات تجارية قبل أمر التخصص (§17).", positions: [
+          { t: "مدير النمو والتسويق", r: "جاهزية الهوية وقنوات التواصل، خطط نمو عامة، لا رسائل خارجية دون تكامل فعلي وموافقة.", s: "تسويق، محتوى، تحليل قنوات." } ] },
+        { ar: "التقنية والمنتجات", en: "Technology & Products", desc: "الأنظمة والمنتجات والبنية التقنية والدعم (§18).", positions: [
+          { t: "مدير التقنية والمنتجات", r: "خارطة تقنية ومنتجات، أولويات تطوير، عقود واجهات (§6).", s: "إدارة منتجات، معمارية نظم." },
+          { t: "مهندس برمجيات", r: "تطوير وصيانة واختبار الأنظمة الداخلية، مراجعة كود، سجل دين تقني.", s: "TypeScript, React, قواعد بيانات, اختبارات." } ] },
+        { ar: "التطوير المؤسسي", en: "Corporate Development", desc: "الشراكات والعلاقات الاستراتيجية والتوسع المؤسسي العام (§19)، كل خطوة جوهرية بقرار موثق من فئتها الصحيحة.", positions: [
+          { t: "مدير التطوير المؤسسي والشراكات", r: "ملفات شراكات وعلاقات استراتيجية: مراحل ومستندات ومخاطر وتقييم بمصادره.", s: "تفاوض، تقييم، علاقات مؤسسية." } ] },
+        { ar: "الابتكار والبحث والتطوير", en: "Innovation & R&D", desc: "مسار الابتكار (§20): فكرة → تقييم → بحث → تجربة → تحقق → اعتماد → تنفيذ، وسجل تجارب يغذي الذاكرة المؤسسية.", positions: [
+          { t: "قائد الابتكار والبحث والتطوير", r: "إدارة مسار الأفكار والتجارب، توثيق الفرضيات والنتائج والتعلم.", s: "إدارة ابتكار، منهجية تجارب، توثيق." } ] },
+        { ar: "غرفة الاجتماعات التنفيذية", en: "Executive Meeting Room", desc: "إدارة الاجتماعات التنفيذية ومتابعة مخرجاتها (§24): كل اجتماع ينتج ملخصًا وقرارات ومسؤوليات ومواعيد متابعة.", positions: [
+          { t: "منسق الاجتماعات والقرارات", r: "جدولة وأجندات ومحاضر، تحويل قرارات الاجتماعات إلى سجل القرارات المركزي ومهام متابعة.", s: "تنسيق، تدوين، متابعة." } ] },
+        { ar: "غرفة إدارة الأزمات", en: "Crisis Management Room", desc: "المخاطر والأزمات واستمرارية الأعمال (§25/§29): سجل مخاطر وخطط استجابة وتصعيد.", positions: [
+          { t: "مدير المخاطر والأزمات", r: "سجل مخاطر (احتمالية × تأثير)، خطط استجابة، مالكو مخاطر ومواعيد مراجعة، تصعيد للقيادة.", s: "إدارة مخاطر، استمرارية أعمال، خطط طوارئ." } ] },
+        { ar: "مركز القيادة التنفيذي", en: "Command Center", desc: "مركز القيادة (§8): حالة عامة ومشروعات نشطة ومهام متأخرة وقرارات معلقة وموجز يومي — من بيانات حقيقية فقط.", positions: [
+          { t: "محلل مركز القيادة", r: "إعداد الموجز اليومي (ما حدث، ما أُنجز، ما تعطل ولماذا، القرارات المطلوبة، المخاطر، أولويات الغد) وكل بند مرتبط بمصدره.", s: "تحليل بيانات، عرض تنفيذي." } ] },
+        { ar: "مكتبة المعرفة", en: "Knowledge Library", desc: "المعرفة المؤسسية والوثائق والسياسات وإجراءات التشغيل (§14/§21) بتصنيف وبحث وصلاحيات وإصدارات.", positions: [
+          { t: "مدير المعرفة والوثائق", r: "تصنيف وفهرسة وبحث الوثائق، تاريخ إصدارات واسترجاع نسخ سابقة، سياسات احتفاظ.", s: "إدارة معرفة، أرشفة، فهرسة." } ] },
+        { ar: "مركز التدريب", en: "Training Center", desc: "التدريب والمهارات (§21): مسارات تعليمية وفجوات مهارية مرتبطة بالأدوار. لا ادعاء بإكمال تدريب إلا بعد حدوثه فعليًا.", positions: [
+          { t: "مدير التدريب والمهارات", r: "مسارات تعليمية، تقييم فجوات مهارية مرتبطة بالأدوار، خطط تطوير.", s: "تصميم تدريب، تقييم كفاءة." } ] },
+        { ar: "منطقة العملاء والشركاء", en: "Client Area", desc: "جاهزية بوابة العملاء والشركاء المعزولة (§31). لا عملاء مخترعون؛ العزل يُختبر بمحاولات وصول متقاطعة في الإنتاج.", positions: [
+          { t: "مدير علاقات العملاء والشركاء", r: "جاهزية عمليات العلاقات، متابعة تسليمات مصرح بها فقط، موافقات موثقة تدخل سجل المشروع.", s: "علاقات عملاء، تواصل، توثيق." } ] }
+      ];
+
+      var hqGrid = document.getElementById("hqGrid");
+      var hqDetail = document.getElementById("hqDetail");
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function renderDept(i) {
+        var d = DEPTS[i];
+        var html = "<h3>" + esc(d.ar) + '</h3><div class="sub mono" dir="ltr" style="text-align:end">' + esc(d.en) + "</div>";
+        html += '<p style="margin:10px 0 2px;color:var(--ink-2);font-size:.92rem">' + esc(d.desc) + "</p>";
+        d.positions.forEach(function (p) {
+          html += '<div class="pos"><div class="pt">' + esc(p.t) +
+            (p.owner ? '<span class="owner-tag">الشخص الحقيقي الوحيد — المالك</span>' : '<span class="vacant">شاغر — وضع استعداد</span>') +
+            "</div><p>" + esc(p.r) + '</p><div class="sk">المهارات المطلوبة: ' + esc(p.s) + "</div></div>";
+        });
+        hqDetail.innerHTML = html;
+        var tiles = hqGrid.querySelectorAll(".hq-tile");
+        tiles.forEach(function (t, j) {
+          t.classList.toggle("sel", j === i);
+          t.setAttribute("aria-pressed", j === i ? "true" : "false");
+        });
+      }
+      DEPTS.forEach(function (d, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "hq-tile";
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<span class="t">' + esc(d.ar) + '</span><span class="e">' + esc(d.en) + '</span><span class="c">' +
+          d.positions.length + (d.positions.length === 2 ? " مناصب" : " منصب") + " · 0 موظفين</span>";
+        b.addEventListener("click", function () { renderDept(i); });
+        hqGrid.appendChild(b);
+      });
+      renderDept(1);
+
+      /* ================= Gates ================= */
+      var GATES = [
+        { g: "PG-0 · Gate 0", t: "جاهزية الشركة المحايدة", st: "working", sl: "معتمدة", p: "هيكل وأقسام وأدوار ووظائف وملف شركة وERD ومعمارية — اعتمدها المالك كما هي في 2026-12-10." },
+        { g: "PG-1", t: "اختبار الحفظ الفعلي", st: "working", sl: "ناجح", p: "بيانات اختبار + إغلاق/إعادة فتح + تصدير/استيراد، وأُعيد التحقق منه بعد كل توسعة (حتى صيغة التصدير v6 بحسب وثيقة ADR-005 داخل التطبيق)." },
+        { g: "PG-2", t: "التدفق التشغيلي الأساسي", st: "working", sl: "ناجح", p: "مهمة → مراجعة → اعتماد/إعادة، وموجز من بيانات حقيقية فقط. اختبارات T1–T5 وG2-1–G2-9 منفذة بأدلة؛ T3 جزئي (لا جهاز Android حقيقي) وT6 مؤجل للإنتاج." },
+        { g: "PG-3", t: "اختبارات ذكاء الأعمال", st: "working", sl: "ناجحة", p: "تتبع أرقام BI لمصادرها، فصل التاريخي عن التنبؤي، بوابة كفاية التنبؤ، مطابقة مالية، محرك قرارات، بحث شامل — G3-1–G3-9 منفذة بأدلة." },
+        { g: "PG-4", t: "اختبارات حوكمة AI", st: "working", sl: "ناجحة", p: "مجموعات تقييم لكل وكيل فوق العتبة، مصفوفة أدوات مختبَرة، إيقاف فوري مجرَّب، RAG فوق وثائق مصرح بها فقط، أتمتة بـ Idempotency — G4-1–G4-9 منفذة بأدلة." },
+        { g: "PG-5 · Gate 5", t: "القابضة والإغلاق", st: "partial", sl: "جزئي", p: "الحكم الرسمي: جزئي. فرض العزل على مستوى الخادم (G5-1b) واختبار التعافي من كارثة على بيئة منفصلة (G5-3) غير مختبَرين ولا يمكن تنفيذهما في Muse — مؤجلان إلى RG-1 / RG-5. وأدلة Gate 5 لكل اختبار على حدة ليست على الملف." },
+        { g: "RG-1", t: "مصادقة وعزل Tenants", st: "untested", sl: "غير مختبَرة", p: "مصادقة حقيقية + RBAC + عزل بمحاولات وصول متقاطعة — غير مبنية وغير مختبَرة." },
+        { g: "RG-2", t: "نسخ احتياطي واستعادة", st: "untested", sl: "غير مختبَرة", p: "استعادة كاملة على بيئة منفصلة + سلامة سلسلة تجزئة سجل التدقيق — غير مبنية وغير مختبَرة." },
+        { g: "RG-3", t: "أمن وامتثال وأداء", st: "untested", sl: "غير مختبَرة", p: "أداء p95 بسياقات قياس موثقة وأهداف SOC 2 / ISO 27001 — الأداء غير مقاس أصلًا في النموذج." },
+        { g: "RG-4", t: "اختبار التكاملات حيًا", st: "untested", sl: "غير مختبَرة", p: "لا تكاملات متصلة أو مختبَرة من هذا التطبيق (بريد، تقويم، نشر، مدفوعات)." },
+        { g: "RG-5", t: "التعافي من الكوارث", st: "untested", sl: "غير مختبَرة", p: "RPO/RTO غير معتمدين ولا اختبار استعادة موثق — قرارات إنتاج مؤجلة للمالك." }
+      ];
+      var gateGrid = document.getElementById("gateGrid");
+      GATES.forEach(function (x) {
+        var d = document.createElement("div");
+        d.className = "gate" + (x.st === "partial" ? " partial" : "") + (x.st === "untested" ? " untested" : "");
+        var chipCls = x.st === "working" ? "st-working" : x.st === "partial" ? "st-simulated" : "st-deferred";
+        d.innerHTML = '<span class="g">' + x.g + '</span><span class="st ' + chipCls + '" style="float:left">' + x.sl + "</span>" +
+          "<h4>" + x.t + "</h4><p>" + x.p + "</p>";
+        gateGrid.appendChild(d);
+      });
+
+      /* ================= Feature status (62 rows, in-app order) ================= */
+      var FEATURES = [
+        ["إنشاء وقراءة وتعديل وحذف: الأقسام والموظفون والمشروعات والمهام والوثائق والقرارات", "working"],
+        ["نواة مشروعات ومهام ووثائق وقرارات (مهام مرتبطة بمشروع ومسؤول، وست حالات للمهمة)", "working"],
+        ["الوظائف والجاهزية الوظيفية (عنوان، قسم، مسؤوليات، مهارات، حالة شاغر/استعداد)", "working"],
+        ["قائمة جاهزية Gate 0 محفوظة وقابلة للتحرير (14 بندًا)", "working"],
+        ["ملف الشركة: الاسم من الإعدادات + الرؤية والرسالة فارغتان بانتظار اعتماد المالك", "working"],
+        ["ERD (§5) وخطة المعمارية (§4) بنصوصهما الكاملة في الوثائق (6 وثائق حاكمة)", "working"],
+        ["الإعدادات (اللغة، العملة، المنطقة الزمنية، اسم الشركة) مع الحفظ الدائم", "working"],
+        ["العربية RTL أساسية + الإنجليزية LTR مع مفتاح تبديل اللغة", "working"],
+        ["تصدير JSON وCSV واستيراد JSON مع حارس صيغة يرفض الحمولات غير الصالحة قبل أي حذف (صيغة v6)", "working"],
+        ["اختبار الحفظ PG-1 ببيانات اختبار موسومة وسجل خطوات UTC", "working"],
+        ["سجل عمليات/تدقيق أساسي بتوقيت UTC داخل التطبيق (إلحاق فقط)", "working"],
+        ["§10 عمليات متقدمة: Kanban/Gantt/Calendar واعتماديات وحدود WIP وتنبيهات محظور/متأخر/بلا مسؤول", "working"],
+        ["§10 تسليمات موثقة بين الأقسام (من سلّم / ماذا / متى / من استلم / قبول أو إعادة بسبب)", "working"],
+        ["§5.2 طلبات موافقة مستقلة (طالب، معتمِد، عتبة §1.1، قرار ووقت وسبب)", "working"],
+        ["§5.2 تعليقات وخط زمني موحد للنشاط على المهام والمشروعات والقرارات والوثائق", "working"],
+        ["§24 الاجتماعات (جدولة، أجندة، محضر، بنود عمل، وقرارات تدخل سجل القرارات المركزي)", "working"],
+        ["§25 سجل المخاطر (درجة = احتمالية × تأثير محسوبة فقط، مالك، خطة استجابة، تاريخ مراجعة)", "working"],
+        ["§8 مركز القيادة التنفيذي + موجز CEO اليومي عند الطلب من سجلات حقيقية فقط", "working"],
+        ["§7 المقر الافتراضي: خريطة تنقل 2D كاملة الوظائف فوق سجلات الأقسام الحقيقية (3D غير مفعّل)", "working"],
+        ["§9 هيكل حي من البيانات + عبء عمل لكل شخص من مهامه الحقيقية مقابل حد WIP", "working"],
+        ["§23 تقارير تشغيلية من بيانات حقيقية فقط — «لا بيانات» عند الفراغ", "working"],
+        ["§23 إيقاع التشغيل — النواة اليومية (القوالب الأسبوعية/الشهرية/الربعية الكاملة مؤجلة)", "working"],
+        ["إشعارات أساسية داخل التطبيق (تنبيهات محسوبة من السجلات — بلا إرسال ولا Push)", "simulated"],
+        ["تبديل الأدوار (مالك / مدير / موظف) وفرض الصلاحيات داخل الواجهة فقط — بلافتة محاكاة على كل شاشة", "simulated"],
+        ["مصادقة حقيقية متعددة المستخدمين وMFA/SSO", "needsInfra"],
+        ["قاعدة بيانات PostgreSQL وBackend إنتاجي يعمل على مدار الساعة", "needsInfra"],
+        ["نسخ احتياطي واستعادة مختبَرة على بيئة منفصلة وبيئات Dev/Staging/Production", "needsInfra"],
+        ["تكاملات خارجية (بريد، تقويم، نشر، مدفوعات)", "needsInfra"],
+        ["§5 نموذج البيانات المؤسسي الكامل (30+ كيانًا) — المبني 48 جدولًا والباقي غير مبني", "deferred"],
+        ["§5.2 دورة حياة البيانات الكاملة (استعادة نسخ، مرفقات، جلسات)", "deferred"],
+        ["§6 عقود API موثقة OpenAPI لكل وحدة", "needsInfra"],
+        ["§11 محرك ذكاء القرارات (تحليل منظم: مشكلة وهدف وبدائل وأدلة وتوصية ومراجعة نتيجة)", "working"],
+        ["§12 العقل المؤسسي AI — محرك حتمي ومخرجات مصنفة بمصادر؛ لا نموذج فعلي مرتبط", "working"],
+        ["§13 حوكمة وكلاء AI: بطاقات تشغيل ومصفوفة صلاحيات لكل أداة — بطاقات غير نشطة حتى ربط نموذج", "working"],
+        ["§14 الذاكرة المؤسسية: Knowledge Graph وبحث RAG في وثائق مصرح بها — بلا تضمينات ولا فهرس خارجي", "working"],
+        ["§15 الاستراتيجية واستخبارات السوق (SWOT/PESTEL/Porter/BMC/سيناريوهات + قاعدة فرص تبدأ فارغة)", "working"],
+        ["§16 الإدارة المالية (قيود قابلة للتتبع، P&L وتدفق نقدي من القيود الفعلية فقط)", "working"],
+        ["§17 النمو والتسويق والمبيعات وCRM وخط أنابيب المبيعات", "deferred"],
+        ["§18 مركز التقنية والمنتجات (Roadmap, PRDs, QA, إصدارات)", "deferred"],
+        ["§19 التطوير المؤسسي — بنية Holding هيكلية في Phase 5 (سجلات فقط؛ لا كيانات قانونية حقيقية)", "working"],
+        ["§20 مسار الابتكار والبحث والتطوير (فكرة → تجربة → تنفيذ)", "deferred"],
+        ["§21 مركز المعرفة والتدريب ومسارات المهارات", "deferred"],
+        ["§22 ذكاء الأداء: OKRs ومؤشرات KPI وبطاقات أقسام وأداء موظفين — North Star مؤجل", "working"],
+        ["North Star والمؤشرات التجارية النهائية — محظورة قبل أمر التخصص", "deferred"],
+        ["§26 محرك الأتمتة (Trigger → Condition → Action) مع Idempotency إلزامي وسجل تنفيذ", "working"],
+        ["§27 حوكمة البيانات (ملكية، تصنيف، نسب، احتفاظ، سجل وصول)", "deferred"],
+        ["§28 الأمن والامتثال (RBAC/ABAC، سلسلة تجزئة سجل التدقيق، أهداف SOC 2 / ISO 27001)", "needsInfra"],
+        ["§29 استمرارية الأعمال والتعافي (RPO/RTO، اختبار استعادة ربع سنوي)", "needsInfra"],
+        ["§30 مركز التكاملات الخارجية (Workspace, Slack, GitHub, مدفوعات…)", "needsInfra"],
+        ["§31 بوابة العملاء والشركاء المعزولة", "deferred"],
+        ["§32 البحث الشامل وBI (بحث مصنف بالنوع والمصدر + لوحات BI من سجلات حقيقية فقط)", "working"],
+        ["§33 حلقة التعلم المؤسسي — أحداث تعلم مرتبطة بقرار/مشروع بقياس قبل/بعد وتاريخ مراجعة إلزامي", "working"],
+        ["§34 تحسين الموارد — توصيات بدليل بمصدر وتاريخ إلزاميين؛ لا محاكاة ماذا-لو في هذا النموذج", "working"],
+        ["§35 رادار الفرص الاستراتيجية — متوقف بقرار المالك؛ خيوط leads فقط ولا إجراء ترقية موجود", "deferred"],
+        ["§36 تخصيص الهوية والشعار ومساحات المقر وتفعيل/إخفاء الوحدات", "deferred"],
+        ["§19 بنية Holding والشركات التابعة والمعاملات البينية — هيكل سجلات فقط، 0 صفوف مزروعة", "working"],
+        ["§16 التوحيد المالي القابض — محسوب من القيود الحقيقية فقط بعملة كل قيد؛ يُرفض بلا بيانات", "working"],
+        ["§15 تتبع المنافسين — سجل يبدأ فارغًا، كل صف بمصدر وتاريخ", "working"],
+        ["§25 المخاطر المتبقية عند الإغلاق — سجل مرتبط بسجل المخاطر التشغيلي ودرجة محسوبة فقط", "working"],
+        ["§38/§39 إغلاق المشروع — قائمة إتمام محسوبة من الحالة الحية + 11 عائق إغلاق مفتوحًا موثقًا", "working"],
+        ["وحدات تجارية متخصصة (CRM، مبيعات، نشاط تجاري) — محظورة قبل أمر التخصص", "deferred"],
+        ["بوابات جاهزية الإنتاج RG-1 إلى RG-5 (أمان، عزل بيانات، تعافٍ من الكوارث)", "deferred"]
+      ];
+      var ST_LABEL = { working: "عاملة", simulated: "محاكاة", needsInfra: "تحتاج بنية خارجية", deferred: "مؤجلة للإنتاج" };
+      var fsList = document.getElementById("fsList");
+      var fsCount = document.getElementById("fsCount");
+      var curFilter = "all";
+      var curQuery = "";
+      function renderFeatures() {
+        var shown = 0;
+        var html = "";
+        FEATURES.forEach(function (f, i) {
+          if (curFilter !== "all" && f[1] !== curFilter) return;
+          if (curQuery && f[0].indexOf(curQuery) === -1) return;
+          shown++;
+          html += '<div class="fs-row"><span class="num">' + (i + 1) + '</span><span class="lbl">' + esc(f[0]) +
+            '</span><span class="st st-' + f[1] + '">' + ST_LABEL[f[1]] + "</span></div>";
+        });
+        fsList.innerHTML = html || '<div class="empty-note">لا نتائج مطابقة — جرّب كلمة أخرى أو تصنيفًا مختلفًا.</div>';
+        fsCount.textContent = "يُعرض " + shown + " من 62 صفًا";
+      }
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          curFilter = chip.dataset.f;
+          renderFeatures();
+        });
+      });
+      document.getElementById("fsSearch").addEventListener("input", function (e) {
+        curQuery = e.target.value.trim();
+        renderFeatures();
+      });
+      renderFeatures();
+
+      /* ================= AI agents (seeded configuration, verbatim) ================= */
+      var AGENTS = [
+        ["المستشار التنفيذي AI", "AI Executive Advisor", "موجزات تنفيذية من السجلات المعتمدة فقط، مع تصنيف كل مخرج ومصدره.", "عالية"],
+        ["محلل الاستراتيجية", "Strategy Analyst", "تحليلات استراتيجية من تحليلات §15 وسجلات القرارات، موسومة استنتاج/توصية.", "متوسطة"],
+        ["محلل العمليات", "Operations Analyst", "تحليل أداء العمليات والمهام والاعتماديات من سجلات Phase 2.", "متوسطة"],
+        ["المحلل المالي", "Financial Analyst", "قراءة القيود المالية المصرح بها فقط وتحليلها مع مصدر كل رقم وتاريخه. الوحيد المسموح له بأداة قراءة المالية.", "عالية"],
+        ["مستشار النمو", "Growth Advisor", "توصيات نمو عامة من السجلات — بلا وحدات تجارية قبل أمر التخصص.", "متوسطة"],
+        ["مستشار المنتجات", "Product Advisor", "توصيات منتجات من سجلات المشروعات والمهام.", "منخفضة"],
+        ["محلل البحث", "Research Analyst", "استرجاع وتلخيص من الوثائق المصرح بها فقط مع رابط المصدر.", "منخفضة"],
+        ["محلل المخاطر", "Risk Analyst", "تحديد مخاطر من السجلات (درجات محسوبة فقط) وتصعيدها للمراجعة البشرية.", "عالية"],
+        ["مساعد المعرفة", "Knowledge Assistant", "إجابات من الذاكرة المؤسسية والرسم المعرفي مع المصادر والصلاحيات.", "منخفضة"]
+      ];
+      var agentGrid = document.getElementById("agentGrid");
+      AGENTS.forEach(function (a) {
+        var d = document.createElement("div");
+        d.className = "card agent";
+        d.innerHTML = '<div class="top"><h3>' + a[0] + '</h3><span class="inactive">غير نشط — بلا نموذج</span></div>' +
+          '<div class="sub mono" dir="ltr" style="text-align:end">' + a[1] + "</div><p>" + a[2] + "</p>" +
+          '<div class="risk">مستوى المخاطرة: <b>' + a[3] + '</b> · Eval Set: ‏10/10 حالات (العتبة الافتراضية 80%)</div>';
+        agentGrid.appendChild(d);
+      });
+
+      /* ================= Gate 0 readiness (14 items) ================= */
+      var READINESS = [
+        [true, "ملف الشركة موجود — الاسم يُضبط من الإعدادات دون اختراع", "Phase 0 (§3): ملف الشركة دون تخصص."],
+        [false, "مسودتا الرؤية والرسالة بانتظار اعتماد المالك", "بقيتا فارغتين في التطبيق كما اعتمد المالك Gate 0 — صياغتهما واعتمادهما قراره وحده."],
+        [true, "قرار تأجيل التخصص موثق", "لا تقرير اكتشاف، لا نموذج عمل، لا North Star قبل أمر التخصص — قرار مالك نهائي 2026-12-10."],
+        [true, "الهيكل العام المحايد مكتمل: كل أقسام §7 موجودة", "بُذر بالبذرة المحايدة لمرة واحدة: 15 قسمًا."],
+        [true, "ERD معتمد محفوظ في الوثائق (§5)", "مع فصل tenant_id عن legal_entity_id؛ Tenant واحد في النموذج مع تصميم جاهز لتعدد المستأجرين."],
+        [true, "خطة المعمارية محفوظة في الوثائق (§4)", "Modular Monolith قابل للترحيل؛ الهدف الإنتاجي: Next.js + NestJS + PostgreSQL."],
+        [true, "كل قسم له وظيفة واحدة على الأقل في وضع استعداد / شاغر", "18 منصبًا — الوظائف حالات جاهزية، ليست أشخاصًا مخترعين."],
+        [true, "فصل واضح (§9): حساب مستخدم / سجل وظيفي / وظيفة شاغرة", "المالك هو الشخص الحقيقي الوحيد ويظهر كدور، لا كصف موظف. عدد الموظفين: 0."],
+        [true, "مصفوفة قرارات §1.1 موثقة: محجوز / مفوض / تصعيد", "العتبات المالية مؤجلة لما بعد دراسة نموذج العمل بقرار المالك."],
+        [true, "الأنظمة الأساسية عاملة", "أقسام، موظفون، وظائف، مشروعات، مهام، وثائق، قرارات، إعدادات — CRUD كامل في النموذج الأولي."],
+        [true, "اختبار الحفظ PG-1 منفذ وموثق في سجل العمليات بتوقيت UTC", "نُفذ وأُعيد التحقق منه بعد كل توسعة؛ ملحق صيغة v6 موجود في وثيقة ADR-005 داخل التطبيق فقط."],
+        [true, "تصدير / استيراد JSON يعملان وموثقان", "صيغة التصدير v6؛ الاستيراد يقبل الصيغ 1–6 ويرفض الحمولات غير الصالحة قبل أي حذف."],
+        [true, "عمليات جاهزة (§2)", "كل مهمة لها مسؤول ومخرج ومعيار قبول، وكل قرار له فئة وسجل ومراجعة."],
+        [false, "بنود ما بعد الإطلاق (§40) — مسجلة كغير موجودة في النموذج الأولي", "تدريب المستخدمين، دليل تشغيل، مالك نظام معيّن، قناة دعم، ومراجعة 30 يومًا — وردت في تقرير الإغلاق ضمن ما لم يُبنَ، لا كبند مكتمل."]
+      ];
+      var readinessList = document.getElementById("readinessList");
+      READINESS.forEach(function (r) {
+        var li = document.createElement("li");
+        li.innerHTML = '<span class="ic ' + (r[0] ? "done" : "open") + '">' +
+          (r[0]
+            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'
+            : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="4"/></svg>') +
+          "</span><span>" + r[1] + "<small>" + r[2] + "</small></span>";
+        readinessList.appendChild(li);
+      });
+
+      /* ================= Closure blockers (11, verbatim titles) ================= */
+      var BLOCKERS = [
+        ["RG-1 — مصادقة حقيقية + RBAC + عزل Tenants", "بوابة إنتاج", "لا مصادقة حقيقية متعددة المستخدمين ولا MFA/SSO ولا فرض صلاحيات على الخادم في بيئة Muse؛ الأدوار محاكاة واجهة فقط. لم تُختبر — مؤجلة للإنتاج (ADR-001)."],
+        ["RG-2 — نسخ احتياطي واستعادة على بيئة منفصلة", "بوابة إنتاج", "لم تُختبر الاستعادة على بيئة منفصلة ولا سلامة سلسلة تجزئة سجل التدقيق؛ التصدير/الاستيراد JSON داخل التطبيق مختبر فقط. مؤجل منذ Gate 2 ولم يُدّعَ اجتيازه في أي بوابة."],
+        ["RG-3 — أمن وامتثال وأداء p95 موثق", "بوابة إنتاج", "لا قياس أداء p95 بسياقات موثقة ولا أهداف SOC 2 / ISO 27001 مختبرة في هذا النموذج — الأداء غير مقاس، ومسجل صراحة في تقارير البوابات."],
+        ["RG-4 — اختبار حي لكل تكامل معلن", "بوابة إنتاج", "لا تكاملات خارجية متصلة من التطبيق (بريد/تقويم/مدفوعات/نشر)؛ أي تكامل غير مختبر يُسجل «غير مختبر»."],
+        ["RG-5 — تعافٍ من كارثة بـ RPO/RTO معتمدين", "بوابة إنتاج", "لا RPO/RTO معتمدة ولا اختبار استعادة كارثة موثق — قرارات إنتاج مؤجلة."],
+        ["لا جهاز Android حقيقي لاختبار الهاتف", "قيد بيئة", "اختبار الهاتف T3 غُطي بمنفذ تدقيق 390px فقط في كل البوابات؛ لا جهاز فعلي في هذه البيئة. مفتوح منذ Gate 2 ومسجل في كل تقرير لاحق."],
+        ["أمر التخصص — محجوز للمالك", "قرار مالك", "اختيار النشاط التجاري مؤجل بقرار المالك النهائي 2026-12-10؛ لا وحدات تجارية ولا North Star قبل أمره. ليس عائقًا تقنيًا ولا يُحسم إلا بقراره."],
+        ["ربط نموذج AI فعلي — محجوز للمالك", "قرار مالك", "كل وكلاء AI غير نشطين بلا نموذج مرتبط؛ الربط يحتاج مزودًا معتمدًا وحسابًا ينشئه المالك وميزانية (الصرف صفر حاليًا). التفعيل رُفض مختبريًا (no_model_linked) في Gate 4."],
+        ["العتبات المالية وعملتا التقارير والتوحيد — محجوزة للمالك", "قرار مالك", "العتبات المالية للقرارات المحجوزة وعملتا التقارير والتوحيد الافتراضيتان مؤجلة لما بعد دراسة نموذج العمل / أمر التخصص — إعدادات فارغة موثقة."],
+        ["الرؤية والرسالة — فارغتان باعتماد المالك", "قرار مالك", "اعتمد المالك Gate 0 كما هي والرؤية والرسالة فارغتان في التطبيق؛ صياغتهما قراره وحده."],
+        ["بنود مواصفة مؤجلة بقرار موثق", "تأجيل موثق", "Outbox للأتمتة، فهرس بحث خارجي، تضمينات متجهة، مقر 3D، محاكاة ماذا-لو للموارد، وتفعيل رادار الفرص (§35 متوقف بقرار المالك) — كلها موثقة كقرارات تأجيل في ADR-002..005."]
+      ];
+      var blockerGrid = document.getElementById("blockerGrid");
+      BLOCKERS.forEach(function (b) {
+        var d = document.createElement("div");
+        d.className = "card blocker";
+        d.innerHTML = "<h3>" + b[0] + ' <span class="cat">' + b[1] + "</span></h3><p>" + b[2] + "</p>";
+        blockerGrid.appendChild(d);
+      });
+    </script>
+  </body>
+</html>

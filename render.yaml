@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: global-corporate-os-foundation-public
+    env: static
+    staticPublishPath: .
